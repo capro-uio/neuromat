@@ -6,12 +6,12 @@ vignette: |
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
-  
+
 ```{r, include = FALSE}
 options(max.print = 100)
 knitr::opts_chunk$set(
-collapse = TRUE,
-comment = "#>"
+  collapse = TRUE,
+  comment = "#>"
 )
 ```
 
@@ -44,7 +44,7 @@ The formula decides what variables the qdec file will contain,
 and will binarise the levels of factors,
 and scale continuous variables so they have a mean of 0 and
 a standard deviation of 1.
-Make sure to include `-1` to remove intercept, 
+Make sure to include `-1` to remove intercept,
 which would make sure that factors have all levels represented in the qdec file.
 
 ```{r example1}
@@ -79,27 +79,28 @@ It is recommended that you also have the base-id's of the data in their own colu
 in the qdec by using the id-column's name in the `keep` argument.
 
 ```{r keep2}
-cars$type <- row.names(cars) 
-make_fs_qdec(cars, 
-             mpg ~ -1 + cyl + hp + gear, 
+cars$type <- row.names(cars)
+make_fs_qdec(cars,
+             mpg ~ -1 + cyl + hp + gear,
              keep = "type")
 ```
 
 This can also be a character vector, and let's you specify which columns to keep.
 
 ```{r keep3}
-cars$type <- row.names(cars) 
+cars$type <- row.names(cars)
 make_fs_qdec(
-  cars, 
-  mpg ~ -1 + cyl + hp + gear, 
+  cars,
+  mpg ~ -1 + cyl + hp + gear,
   keep = c("type", "mpg", "cyl", "hp")
 )
 
 # Keeping all columns
 make_fs_qdec(
-  cars, 
-  mpg ~ -1 + cyl + hp, 
-  keep = names(cars))
+  cars,
+  mpg ~ -1 + cyl + hp,
+  keep = names(cars)
+)
 ```
 
 
@@ -110,7 +111,7 @@ Visualise the qdec file with the `plot` function.
 This is a good way to confirm what you expect the data to look like.
 
 ```{r example4}
-qdec <- make_fs_qdec(cars, 
+qdec <- make_fs_qdec(cars,
                      mpg ~ -1 + cyl + hp + gear)
 plot(qdec)
 ```

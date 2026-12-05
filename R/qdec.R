@@ -52,34 +52,36 @@
 #' # Use a character vector
 #' make_fs_qdec(cars, mpg ~ -1 + cyl + hp, keep = c("mpg", "gear"))
 #'
-make_fs_qdec <- function(data,
-                      formula,
-                      path = NULL,
-                      keep = FALSE) {
-  if(all(
-    is(keep, "character") &
-    keep == ""
-  )){
-    stop("`keep` cannot be ''. Use TRUE/FALSE or the names of columns.", call. = FALSE)
+make_fs_qdec <- function(data, formula, path = NULL, keep = FALSE) {
+  if (
+    all(
+      is(keep, "character") &
+        keep == ""
+    )
+  ) {
+    stop(
+      "`keep` cannot be ''. Use TRUE/FALSE or the names of columns.",
+      call. = FALSE
+    )
   }
 
   mm <- qdec(data, formula)
   vars <- attr(mm, "vars")
 
-  if(is(keep, "character")){
+  if (is(keep, "character")) {
     vars <- keep
   }
-  data <- data[ , vars, drop = FALSE]
+  data <- data[, vars, drop = FALSE]
 
   add_orig <- suppressWarnings(
     any(keep, is.character(keep))
   )
-  if(add_orig){
+  if (add_orig) {
     mm <- cbind(mm, data)
   }
 
   # write to path if requested
-  if(!is.null(path)){
+  if (!is.null(path)) {
     write.csv(mm, path, row.names = FALSE)
   }
 
@@ -105,7 +107,7 @@ make_fs_qdec <- function(data,
 #' cars$cyl <- as.factor(cars$cyl)
 #'
 #' qdec <- qdec(cars, mpg ~ cyl + hp)
-qdec <- function(data, formula){
+qdec <- function(data, formula) {
   # extract variable names from formula
   vars <- all.vars(formula)
 
@@ -123,21 +125,21 @@ qdec <- function(data, formula){
   qdec_struct(dt, formula, vars)
 }
 
-qdec_struct <- function(data, formula, vars){
-  if(!is.data.frame(data)){
+qdec_struct <- function(data, formula, vars) {
+  if (!is.data.frame(data)) {
     stop("Input `data` must be a data.frame", call. = FALSE)
   }
-  if(!inherits(formula, "formula")){
+  if (!inherits(formula, "formula")) {
     stop("Input `formula` must be a formula", call. = FALSE)
   }
-  if(!is.character(vars)){
+  if (!is.character(vars)) {
     stop("Input `vars` must be a character vector", call. = FALSE)
   }
   structure(
     data,
-    class   = c("qdec", "data.frame"),
+    class = c("qdec", "data.frame"),
     formula = formula,
-    vars    = vars
+    vars = vars
   )
 }
 
@@ -163,20 +165,15 @@ qdec_struct <- function(data, formula, vars){
 #'
 #' qdec <- make_fs_qdec(cars, mpg ~ -1 + cyl + hp)
 #' plot(qdec)
-plot.qdec <- function(x,
-                      col = hcl.colors(12, "viridis"),
-                      ...) {
-  if(!inherits(x, "qdec")){
+plot.qdec <- function(x, col = hcl.colors(12, "viridis"), ...) {
+  if (!inherits(x, "qdec")) {
     stop("Input `x` must be a qdec object", call. = FALSE)
   }
-  if(ncol(x) < 2 | nrow(x) < 2){
+  if (ncol(x) < 2 || nrow(x) < 2) {
     stop("qdec must have at least 2 rows and 2 columns", call. = FALSE)
   }
   x <- x[, !names(x) %in% attr(x, "vars"), drop = FALSE]
   x <- as.matrix(x)
-  x <- x[dim(x)[1]:1, , drop = FALSE]
-  heatmap(x, scale = "none",
-          Rowv = NA, Colv = NA,
-          col = col,
-          ...)
+  x <- x[rev(seq_len(nrow(x))), , drop = FALSE]
+  heatmap(x, scale = "none", Rowv = NA, Colv = NA, col = col, ...)
 }
