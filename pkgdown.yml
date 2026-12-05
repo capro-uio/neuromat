@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   neuromat: neuromat.html
-last_built: 2026-12-05T18:36Z
+last_built: 2026-12-05T19:11Z
 urls:
   reference: https://capro.dev/neuromat/reference
   article: https://capro.dev/neuromat/articles

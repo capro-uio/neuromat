@@ -136,9 +136,9 @@ id-column’s name in the `keep` argument.
 
 ``` r
 
-cars$type <- row.names(cars) 
-make_fs_qdec(cars, 
-             mpg ~ -1 + cyl + hp + gear, 
+cars$type <- row.names(cars)
+make_fs_qdec(cars,
+             mpg ~ -1 + cyl + hp + gear,
              keep = "type")
 #>                   cyl4 cyl6 cyl8 gear4 gear5       mpgz        hpz
 #> Mazda RX4            0    1    0     1     0  0.1508848 -0.5350928
@@ -174,10 +174,10 @@ to keep.
 
 ``` r
 
-cars$type <- row.names(cars) 
+cars$type <- row.names(cars)
 make_fs_qdec(
-  cars, 
-  mpg ~ -1 + cyl + hp + gear, 
+  cars,
+  mpg ~ -1 + cyl + hp + gear,
   keep = c("type", "mpg", "cyl", "hp")
 )
 #>                   cyl4 cyl6 cyl8 gear4 gear5       mpgz        hpz
@@ -204,9 +204,10 @@ make_fs_qdec(
 
 # Keeping all columns
 make_fs_qdec(
-  cars, 
-  mpg ~ -1 + cyl + hp, 
-  keep = names(cars))
+  cars,
+  mpg ~ -1 + cyl + hp,
+  keep = names(cars)
+)
 #>                   cyl4 cyl6 cyl8       mpgz        hpz  mpg cyl disp  hp drat
 #> Mazda RX4            0    1    0  0.1508848 -0.5350928 21.0   6  160 110 3.90
 #> Mazda RX4 Wag        0    1    0  0.1508848 -0.5350928 21.0   6  160 110 3.90
@@ -229,7 +230,7 @@ confirm what you expect the data to look like.
 
 ``` r
 
-qdec <- make_fs_qdec(cars, 
+qdec <- make_fs_qdec(cars,
                      mpg ~ -1 + cyl + hp + gear)
 plot(qdec)
 ```
