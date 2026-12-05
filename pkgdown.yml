@@ -1,10 +1,9 @@
-pandoc: 3.1.11
-pkgdown: 2.0.7
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   neuromat: neuromat.html
-last_built: 2024-03-01T18:16Z
+last_built: 2026-12-05T18:34Z
 urls:
-  reference: http://www.capro.dev/freesurfer.lme/reference
-  article: http://www.capro.dev/freesurfer.lme/articles
-
+  reference: https://capro.dev/neuromat/reference
+  article: https://capro.dev/neuromat/articles
