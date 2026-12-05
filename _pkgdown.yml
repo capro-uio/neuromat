@@ -1,4 +1,5 @@
-url: http://www.capro.dev/freesurfer.lme/
+url: https://capro.dev/neuromat/
 template:
+  package: capro.pkgdown
   bootstrap: 5
 
